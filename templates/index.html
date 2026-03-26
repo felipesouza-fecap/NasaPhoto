@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA APOD - Foto do seu Aniversário</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>O Que o Universo Viu no Seu Aniversário?</h1>
+            <p>Descubra a foto astronômica do dia (APOD) da NASA para a sua data especial.</p>
+        </header>
+
+        <section class="input-section glass-panel">
+            <form id="apod-form">
+                <label for="birthdate">Insira a sua data de aniversário:</label>
+                <input type="date" id="birthdate" name="birthdate" min="1995-06-16" required>
+                <button type="submit" id="search-btn">Descobrir Imagem</button>
+            </form>
+            <p class="note">Aviso: Imagens disponíveis apenas a partir de 16 de Junho de 1995.</p>
+        </section>
+
+        <section id="result-section" class="result-section hidden glass-panel">
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Buscando no cosmos...</p>
+            </div>
+            
+            <div id="apod-content" class="hidden">
+                <h2 id="apod-title"></h2>
+                <div class="media-container">
+                    <img id="apod-image" src="" alt="NASA APOD" class="hidden">
+                    <iframe id="apod-video" src="" frameborder="0" allowfullscreen class="hidden"></iframe>
+                </div>
+                <div class="info">
+                    <p><strong>Data:</strong> <span id="apod-date-display"></span></p>
+                    <p><strong>Créditos:</strong> <span id="apod-copyright"></span></p>
+                </div>
+                <div class="description-container">
+                    <p id="apod-explanation"></p>
+                </div>
+            </div>
+            
+            <div id="error-message" class="error hidden">
+                <p>Nenhuma imagem encontrada ou ocorreu um erro. Tente outra data!</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="../static/js/script.js"></script>
+</body>
+</html>
